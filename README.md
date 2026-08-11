@@ -2,7 +2,11 @@
 
 A lightweight, zero-dependency Python security utility designed to monitor and verify the integrity of application log files and system directories using **SHA-256 cryptographic hashing**. 
 
-This tool establishes baseline hash signatures and detects file modifications, unexpected additions, or deletions—providing early detection against log wiping or tampering during security incidents.
+### verify log integrity, detect tampering, run anywhere
+
+## Description
+
+Log File Integrity & Tamper Detection Tool is a lightweight, zero-dependency security utility designed to monitor and verify the integrity of critical application log files and system directories. It allows users to establish cryptographic baselines using SHA-256 hashing to detect unauthorized file modifications, additions, or deletions. This tool provides an essential layer of security to ensure logs remain authentic and untampered during incident investigations and security audits.
 
 ---
 
@@ -26,26 +30,20 @@ This tool establishes baseline hash signatures and detects file modifications, u
 
 ## 🚀 Installation & Usage
 
-### 1. Clone the Repository
-```
+###  Clone the Repository
+```bash
 git clone [https://github.com/your-username/Log-File-Integrity-And-Tamper-Detection-Tool.git](https://github.com/your-username/Log-File-Integrity-And-Tamper-Detection-Tool.git)
 cd Log-File-Integrity-And-Tamper-Detection-Tool
 
-### 2. Create / Initialize a Baseline
-To capture the initial trusted state of a log directory or single file, run with the --init flag:
+## Folder Structure
 
-python checker.py /path/to/logs --init
-Output: Generates a baseline.json file storing file paths and their respective SHA-256 hashes.
+* `checker.py` : Main Python integrity checker script
+* `baseline.json` : Database storing file paths and reference SHA-256 hashes
+* `README.md` : Project documentation and setup guide
+* `.gitignore` : Git file excluding log files and local baseline caches
 
-### 3. Run an Integrity Check
-To verify current files against the saved baseline:
+## Usage & Commands
 
-python checker.py /path/to/logs
+* Initialize Baseline: `python checker.py /path/to/logs --init`
+* Run Integrity Check: `python checker.py /path/to/logs`
 
-### 4. Sample Report Output:
-
-Plaintext
---- INTEGRITY CHECK REPORT ---
-[ALERT] MODIFIED/TAMPERED: ./test_logs/app_access.log
-[!] NEW FILE DETECTED: ./test_logs/unauthorized_script.sh
-------------------------------
