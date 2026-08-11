@@ -1,5 +1,9 @@
 # Byte-compiled / optimized / DLL files
+
+baseline.json
 __pycache__/
+*.log
+
 *.py[cod]
 *$py.class
 
