@@ -27,6 +27,25 @@ This tool establishes baseline hash signatures and detects file modifications, u
 ## 🚀 Installation & Usage
 
 ### 1. Clone the Repository
-```bash
+```
 git clone [https://github.com/your-username/Log-File-Integrity-And-Tamper-Detection-Tool.git](https://github.com/your-username/Log-File-Integrity-And-Tamper-Detection-Tool.git)
 cd Log-File-Integrity-And-Tamper-Detection-Tool
+
+### 2. Create / Initialize a Baseline
+To capture the initial trusted state of a log directory or single file, run with the --init flag:
+
+python checker.py /path/to/logs --init
+Output: Generates a baseline.json file storing file paths and their respective SHA-256 hashes.
+
+### 3. Run an Integrity Check
+To verify current files against the saved baseline:
+
+python checker.py /path/to/logs
+
+### 4. Sample Report Output:
+
+Plaintext
+--- INTEGRITY CHECK REPORT ---
+[ALERT] MODIFIED/TAMPERED: ./test_logs/app_access.log
+[!] NEW FILE DETECTED: ./test_logs/unauthorized_script.sh
+------------------------------
